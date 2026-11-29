@@ -4,7 +4,9 @@ import java.time.LocalDateTime;
 import java.util.Locale;
 import java.math.BigDecimal;
 
-// Records an individual purchase or sale
+/**
+ * Represents an immutable record of an individual stock purchase or sale.
+ */
 public class Transaction {
     private final LocalDateTime dateTime;
     private final TransactionType type;
@@ -12,13 +14,27 @@ public class Transaction {
     private final BigDecimal pricePerShare;
     private final int quantity;
 
-    // Enum to determine transaction type
+    /**
+     * Defines the supported transaction types.
+     */
     public enum TransactionType {
         BUY,
         SELL
     }
 
-    // Constructor
+    /**
+     * Creates a transaction with its date, type, ticker, price and quantity.
+     * The ticker is normalized to uppercase.
+     *
+     * @param dateTime      the transaction date and time
+     * @param type          the transaction type
+     * @param ticker        the stock ticker
+     * @param pricePerShare the transaction price per share
+     * @param quantity      the number of shares traded
+     * @throws IllegalArgumentException if any parameter is null, the year
+     *                                  is outside 1900–2100, the ticker is blank,
+     *                                  or the price or quantity is non-positive
+     */
     public Transaction(LocalDateTime dateTime, TransactionType type,
             String ticker, BigDecimal pricePerShare, int quantity) {
         validateLocalDateTime(dateTime);
@@ -56,7 +72,11 @@ public class Transaction {
         return this.quantity;
     }
 
-    // Methods
+    /**
+     * Calculates the total transaction value regardless of transaction type.
+     *
+     * @return the price per share multiplied by the quantity
+     */
     public BigDecimal getTransactionTotal() {
         return pricePerShare.multiply(BigDecimal.valueOf(quantity));
     }
