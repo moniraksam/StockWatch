@@ -3,13 +3,25 @@ package com.moniraksam.stockwatch.model;
 import java.math.BigDecimal;
 import java.util.Locale;
 
-// Represents a financial asset and holds its current market price
+/**
+ * Represents a stock identified by its ticker and company name,
+ * tracking its current market price.
+ */
 public class Stock {
     private final String ticker;
     private final String companyName;
     private BigDecimal currentPrice;
 
-    // Constructor
+    /**
+     * Creates a stock with its ticker, current market price and company name.
+     * The ticker is normalized to uppercase.
+     *
+     * @param ticker       the stock ticker
+     * @param currentPrice the current market price per share
+     * @param companyName  the name of the company
+     * @throws IllegalArgumentException if the ticker or company name is null
+     *                                  or blank, or the price is null or negative
+     */
     public Stock(String ticker, BigDecimal currentPrice, String companyName) {
         validateTicker(ticker);
         validateCurrentPrice(currentPrice);
@@ -33,6 +45,12 @@ public class Stock {
         return this.companyName;
     }
 
+    /**
+     * Updates the current market price per share.
+     *
+     * @param newPrice the new market price
+     * @throws IllegalArgumentException if the price is null or negative
+     */
     public void setCurrentPrice(BigDecimal newPrice) {
         validateCurrentPrice(newPrice);
         this.currentPrice = newPrice;
@@ -56,7 +74,12 @@ public class Stock {
 
     }
 
-    // Overrides
+    /**
+     * Returns a formatted stock summary with the price displayed
+     * to two decimal places.
+     *
+     * @return a string containing the ticker, company name and current price
+     */
     @Override
     public String toString() {
         return String.format(
